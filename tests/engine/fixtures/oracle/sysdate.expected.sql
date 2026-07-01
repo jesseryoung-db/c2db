@@ -1,0 +1,3 @@
+SELECT
+  CURRENT_TIMESTAMP() AS _col_0
+FROM dual AS dual

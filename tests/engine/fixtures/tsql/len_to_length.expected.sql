@@ -1,0 +1,3 @@
+SELECT
+  LENGTH(CAST(t.name AS STRING)) AS _col_0
+FROM t AS t

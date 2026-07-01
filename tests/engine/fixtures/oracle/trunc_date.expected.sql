@@ -1,0 +1,3 @@
+SELECT
+  TRUNC(CURRENT_TIMESTAMP(), 'DD') AS _col_0
+FROM dual AS dual

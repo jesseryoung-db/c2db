@@ -1,0 +1,6 @@
+SELECT
+  t.a AS a,
+  t.b AS b
+FROM t AS t
+QUALIFY
+  ROW_NUMBER() OVER (PARTITION BY t.a ORDER BY t.b) = 1

@@ -1,0 +1,42 @@
+bundle:
+  name: c2db
+
+include:
+  - resources/*.yml
+  - targets/*.yml
+
+variables:
+  warehouse_id:
+    description: SQL Warehouse ID the app uses to validate queries and build editor links.
+  catalog:
+    description: Unity Catalog holding the demo tables the converter remaps identifiers into.
+
+sync:
+  include:
+    - .build
+
+artifacts:
+  default:
+    build: apx build
+
+resources:
+  apps:
+    c2db-app:
+      name: "c2db"
+      description: "SQL Migration Assistant — convert, validate, and diagnose SQL for Databricks"
+      source_code_path: ./.build
+      # On-behalf-of-user OAuth scopes. Validation (EXPLAIN) and the editor-link
+      # route (queries.create) run as the signed-in user via the OBO token, which
+      # must carry the `sql` scope — without it the warehouse call fails with
+      # "Provided OAuth token does not have required scopes: sql".
+      user_api_scopes:
+        - sql
+      config:
+        command: ["uvicorn", "c2db.backend.app:app", "--workers", "2"]
+        env:
+          - name: DATABRICKS_SQL_WAREHOUSE_ID
+            value: ${var.warehouse_id}
+          - name: C2DB_DIAGNOSE_ENDPOINT
+            value: "databricks-claude-sonnet-4-6"
+          - name: C2DB_DEMO_CATALOG
+            value: ${var.catalog}

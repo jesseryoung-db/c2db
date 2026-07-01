@@ -1,0 +1,66 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# version file
+src/c2db/_version.py
+
+# metadata file
+src/c2db/_metadata.py
+
+# build files
+dist
+
+# js-related
+node_modules/
+.tanstack
+
+# env files
+.env
+.env.local
+.env.*
+
+# mac
+.DS_Store
+
+# DABs
+.databricks
+
+# local deploy target config (workspace host + warehouse/catalog vars)
+# real target files are ignored; the *.yml.example templates stay tracked
+/targets/*.yml
+
+# apx
+.apx/
+
+# UI dist folder
+src/c2db/__dist__/
+
+# apx build output
+.build/
+
+# Python tool caches
+.ruff_cache/
+.mypy_cache/
+.ty_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# TypeScript
+*.tsbuildinfo
+
+# logs
+*.log
+
+# editors
+.idea/
+*.swp

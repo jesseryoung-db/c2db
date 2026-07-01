@@ -1,0 +1,2 @@
+-- dialect: tsql
+SELECT GETUTCDATE()

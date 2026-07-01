@@ -1,0 +1,12 @@
+# Copy to targets/dev.yml (gitignored) and fill in your workspace details.
+# databricks.yml includes targets/*.yml to define the deploy target(s) and supply
+# the `warehouse_id` and `catalog` bundle variables consumed by the app config.
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://<your-workspace>.cloud.databricks.com
+    variables:
+      warehouse_id: <your-warehouse-id>
+      catalog: c2db_catalog

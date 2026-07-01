@@ -1,0 +1,4 @@
+SELECT
+  *
+FROM t AS t
+LIMIT 10

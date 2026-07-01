@@ -1,0 +1,2 @@
+SELECT
+  GETUTCDATE() AS _col_0

@@ -1,0 +1,3 @@
+SELECT
+  CAST(t.a AS STRING) AS a
+FROM t AS t

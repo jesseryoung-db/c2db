@@ -1,0 +1,7 @@
+SELECT
+  t1.a AS a
+FROM t1 AS t1
+EXCEPT
+SELECT
+  t2.a AS a
+FROM t2 AS t2
